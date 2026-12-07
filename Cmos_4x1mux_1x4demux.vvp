@@ -1,0 +1,110 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001f2289d5640 .scope module, "mux_4x1_test" "mux_4x1_test" 2 1;
+ .timescale 0 0;
+v000001f228a32340_0 .var "i0", 0 0;
+v000001f228a323e0_0 .var "i1", 0 0;
+v000001f228a32480_0 .var "i2", 0 0;
+v000001f228a32520_0 .var "i3", 0 0;
+v000001f228a325c0_0 .var/i "k", 31 0;
+o000001f2289eb058 .functor BUFZ 1, C4<z>; HiZ drive
+I000001f2289e8860 .island tran;
+p000001f2289eb058 .port I000001f2289e8860, o000001f2289eb058;
+v000001f228a32660_0 .net8 "out", 0 0, p000001f2289eb058;  0 drivers, strength-aware
+v000001f2289e36d0_0 .var "s0", 0 0;
+v000001f2289e39f0_0 .var "s1", 0 0;
+S_000001f228b0cd30 .scope module, "dut" "mux_4x1" 2 7, 3 2 0, S_000001f2289d5640;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "i0";
+    .port_info 1 /INPUT 1 "i1";
+    .port_info 2 /INPUT 1 "i2";
+    .port_info 3 /INPUT 1 "i3";
+    .port_info 4 /INPUT 1 "s0";
+    .port_info 5 /INPUT 1 "s1";
+    .port_info 6 /OUTPUT 1 "out";
+p000001f2289eaf98 .port I000001f2289e8860, v000001f228a32340_0;
+v000001f2289d57d0_0 .net8 "i0", 0 0, p000001f2289eaf98;  1 drivers, strength-aware
+p000001f2289eafc8 .port I000001f2289e8860, v000001f228a323e0_0;
+v000001f2289b30e0_0 .net8 "i1", 0 0, p000001f2289eafc8;  1 drivers, strength-aware
+p000001f2289eaff8 .port I000001f2289e8860, v000001f228a32480_0;
+v000001f2289d4c20_0 .net8 "i2", 0 0, p000001f2289eaff8;  1 drivers, strength-aware
+p000001f2289eb028 .port I000001f2289e8860, v000001f228a32520_0;
+v000001f228b0cec0_0 .net8 "i3", 0 0, p000001f2289eb028;  1 drivers, strength-aware
+v000001f228b0cf60_0 .net8 "out", 0 0, p000001f2289eb058;  alias, 0 drivers, strength-aware
+p000001f2289eb088 .import I000001f2289e8860, v000001f2289e36d0_0;
+v000001f228b0d000_0 .net "s0", 0 0, v000001f2289e36d0_0;  1 drivers
+p000001f2289eb0b8 .import I000001f2289e8860, v000001f2289e39f0_0;
+v000001f228b0d0a0_0 .net "s1", 0 0, v000001f2289e39f0_0;  1 drivers
+o000001f2289eb0e8 .functor BUFZ 1, C4<z>; HiZ drive
+p000001f2289eb0e8 .port I000001f2289e8860, o000001f2289eb0e8;
+v000001f228a32030_0 .net8 "t0", 0 0, p000001f2289eb0e8;  0 drivers, strength-aware
+o000001f2289eb118 .functor BUFZ 1, C4<z>; HiZ drive
+p000001f2289eb118 .port I000001f2289e8860, o000001f2289eb118;
+v000001f228a320d0_0 .net8 "t1", 0 0, p000001f2289eb118;  0 drivers, strength-aware
+o000001f2289eb148 .functor BUFZ 1, C4<z>; HiZ drive
+p000001f2289eb148 .port I000001f2289e8860, o000001f2289eb148;
+v000001f228a32200_0 .net8 "t2", 0 0, p000001f2289eb148;  0 drivers, strength-aware
+o000001f2289eb178 .functor BUFZ 1, C4<z>; HiZ drive
+p000001f2289eb178 .port I000001f2289e8860, o000001f2289eb178;
+v000001f228a322a0_0 .net8 "t3", 0 0, p000001f2289eb178;  0 drivers, strength-aware
+ .tranif0 I000001f2289e8860, p000001f2289eaf98 p000001f2289eb0e8, p000001f2289eb088;
+ .tranif0 I000001f2289e8860, p000001f2289eb0e8 p000001f2289eb058, p000001f2289eb0b8;
+ .tranif0 I000001f2289e8860, p000001f2289eafc8 p000001f2289eb118, p000001f2289eb088;
+ .tranif1 I000001f2289e8860, p000001f2289eb118 p000001f2289eb058, p000001f2289eb0b8;
+ .tranif1 I000001f2289e8860, p000001f2289eaff8 p000001f2289eb148, p000001f2289eb088;
+ .tranif0 I000001f2289e8860, p000001f2289eb148 p000001f2289eb058, p000001f2289eb0b8;
+ .tranif1 I000001f2289e8860, p000001f2289eb028 p000001f2289eb178, p000001f2289eb088;
+ .tranif1 I000001f2289e8860, p000001f2289eb178 p000001f2289eb058, p000001f2289eb0b8;
+    .scope S_000001f2289d5640;
+T_0 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001f228a325c0_0, 0, 32;
+T_0.0 ;
+    %load/vec4 v000001f228a325c0_0;
+    %cmpi/s 64, 0, 32;
+    %jmp/0xz T_0.1, 5;
+    %delay 5, 0;
+    %load/vec4 v000001f228a325c0_0;
+    %pad/s 6;
+    %split/vec4 1;
+    %store/vec4 v000001f228a32520_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v000001f228a32480_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v000001f228a323e0_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v000001f228a32340_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v000001f2289e39f0_0, 0, 1;
+    %store/vec4 v000001f2289e36d0_0, 0, 1;
+    %load/vec4 v000001f2289e36d0_0;
+    %load/vec4 v000001f2289e39f0_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v000001f228a32340_0;
+    %load/vec4 v000001f228a323e0_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v000001f228a32480_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v000001f228a32520_0;
+    %concat/vec4; draw_concat_vec4
+    %vpi_call 2 14 "$display", "Sel: %2b, In: %4b, Out: %b", S<1,vec4,u2>, S<0,vec4,u4>, v000001f228a32660_0 {2 0 0};
+    %load/vec4 v000001f228a325c0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v000001f228a325c0_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\Cmos_4x1mux_1x4demux_tb.v";
+    ".\Cmos_4x1mux_1x4demux.v";
