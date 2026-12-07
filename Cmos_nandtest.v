@@ -11,7 +11,7 @@ begin
     for (k = 0; k < 4; k=k+1) 
     begin
         #5 {in1,in2} = k;
-        $display ("In1: %b, In2: %b, Out: %b", in1, in2, out);
+        $strobe ("In1: %b, In2: %b, Out: %b", in1, in2, out);
     end
 end
 endmodule
